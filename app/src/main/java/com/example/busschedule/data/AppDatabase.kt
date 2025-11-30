@@ -5,11 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(
-    entities = [BusSchedule::class],
-    version = 1,
-    exportSchema = false
-) // Declara que esta base de datos contiene la entidad BusSchedule.
+@Database(entities = [BusSchedule::class], version = 1, exportSchema = false) //Declara que esta base de datos contiene la entidad BusSchedule.
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun busScheduleDao(): BusScheduleDao
@@ -27,7 +23,7 @@ abstract class AppDatabase : RoomDatabase() {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
-                    "bus_schedule.db"
+                    "app_database"
                 )
                     .createFromAsset("database/bus_schedule.db") // createFromAsset permite inicializar la base de datos con un archivo preexistente en assets
                     .build()
